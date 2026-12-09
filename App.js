@@ -1,12 +1,29 @@
 import { StatusBar } from 'expo-status-bar';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { StyleSheet, Text, View } from 'react-native';
+import { AuthProvider, useAuth } from './src/contextos/AuthContext';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
-import Login from './src/telas/Login';
+import Login from './src/telas/Login.j';
+import Tarefas from './src/telas/Tarefas';
 
+function Telas (){
+  const { logado, carregando } = useAuth();
+  if (carregando) {
+    return (
+      <View style={styles.carregando}>
+        <ActivityIndicator size="large" color="#1014ee" />
+      </View>
+    );
+  }
+  return logado ? <Tarefas /> : <Login />;
+}
 export default function App() {
   return (
     <SafeAreaProvider>
-      <Login />
+      <AuthProvider>
+      <Telas />
+      <StatusBar style="auto" />
+      </AuthProvider>
     </SafeAreaProvider>
   );
 }
