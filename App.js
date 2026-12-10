@@ -1,12 +1,11 @@
 import { StatusBar } from 'expo-status-bar';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View, Text } from 'react-native';
 import { AuthProvider, useAuth } from './src/contextos/AuthContext';
-import {SafeAreaProvider} from 'react-native-safe-area-context';
-import Login from './src/telas/Login.j';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import Login from './src/telas/Login';
 import Tarefas from './src/telas/Tarefas';
 
-function Telas (){
+function Telas() {
   const { logado, carregando } = useAuth();
   if (carregando) {
     return (
@@ -17,35 +16,36 @@ function Telas (){
   }
   return logado ? <Tarefas /> : <Login />;
 }
+
 export default function App() {
   return (
     <SafeAreaProvider>
       <AuthProvider>
-      <Telas />
-      <StatusBar style="auto" />
+        <Telas />
+        <StatusBar style="dark" />
       </AuthProvider>
     </SafeAreaProvider>
   );
 }
 
-function Home() {
-  return (
-      <View style={styles.container}>
-        <Text style={styles.logo}>TaskFlow</Text>
-      <Text style={styles.subtitulo}>Suas tarefas no
-        bolso</Text>
-      <View style={styles.card}>
+// function Home() {
+//   return (
+//     <View style={styles.container}>
+//       <Text style={styles.logo}>TaskFlow</Text>
+//       <Text style={styles.subtitulo}>Suas tarefas no
+//         bolso</Text>
+//       <View style={styles.card}>
 
-        <Text style={styles.cardTitulo}>Dia 1 concluído </Text>
-        <Text style={styles.cardTexto}>
-          O app está rodando no meu celular!
-        </Text>
+//         <Text style={styles.cardTitulo}>Dia 1 concluído </Text>
+//         <Text style={styles.cardTexto}>
+//           O app está rodando no meu celular!
+//         </Text>
 
-      </View>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+//       </View>
+//       <StatusBar style="auto" />
+//     </View>
+//   );
+// }
 
 const styles = StyleSheet.create({
   container: {

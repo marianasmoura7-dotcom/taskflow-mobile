@@ -12,14 +12,14 @@ api.interceptors.request.use(async (config) => {
     return config;
 });
 export function mensagensDeErro(erro) {
-    const dados = erro.response?.data.erro;
+    const dados = erro.response?.data?.erro;
     if (!dados) {
         return ['Não foi possível conectar a API.'];
     }
 
-    if (dados.detalhes) {
+    if (dados.detalhes) 
         return dados.detalhes;
 
-    } return [dados.mensagem]
+     return [dados.mensagem]
 }
 export default api;
