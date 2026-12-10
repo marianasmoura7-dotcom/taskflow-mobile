@@ -29,7 +29,7 @@ export default function Login() {
         setCarregando(true);
         try {
             const resposta = await api.post('/auth/login', {
-                email: email.trim(), senha,
+                email: email.trim(), senha_hash: senha,
             });
             const { usuario, token } = resposta.data;
             await login(usuario, token);
@@ -55,7 +55,11 @@ export default function Login() {
                     style={styles.campo}
                     placeholder="seu@email.com"
                     value={email}
-                    onChangeText={setEmail}
+                    onChangeText={(texto) => {
+                        setEmail(texto);
+                        setErro('');
+                    }}
+
                     keyboardType="email-address"
                     autoCapitalize="none"
                     autoComplete="email"
@@ -84,10 +88,7 @@ export default function Login() {
                     </Pressable>
                 </View>
                 {erro !== '' && <Text style={styles.erro}>{erro}</Text>}
-                onChangeText={(texto) => {
-                    setEmail(texto);
-                    setErro('');
-                }}
+
 
                 <Pressable
                     onPress={entrar}
