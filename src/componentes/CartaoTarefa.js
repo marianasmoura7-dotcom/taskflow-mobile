@@ -1,6 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-// Um cartão da lista. Recebe a tarefa e o que fazer ao tocar
 export default function CartaoTarefa({ tarefa, onPress }) {
     const concluida = !!tarefa.concluida_em;
 

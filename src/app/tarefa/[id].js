@@ -18,14 +18,14 @@ export default function DetalheTarefa() {
 
     const [ids, setIds] = useState([]);
 
-    // Guarda a ordem das tarefas, a mesma da lista
+   
     useEffect(() => {
         async function carregarIds() {
             try {
                 const resposta = await api.get('/tarefas');
                 setIds(resposta.data.map((item) => String(item.id)));
             } catch (e) {
-                // Sem a lista, o detalhe funciona, só não desliza
+               
                 setIds([]);
             }
         }
@@ -33,7 +33,7 @@ export default function DetalheTarefa() {
     }, []);
 
     useEffect(() => {
-        // Evita que uma resposta atrasada apareça depois de trocar de tarefa
+        
         let ativo = true;
         setTarefa(null);
         setErro('');
@@ -58,12 +58,11 @@ export default function DetalheTarefa() {
     const anterior = posicao > 0 ? ids[posicao - 1] : null;
     const proxima = posicao !== -1 ? ids[posicao + 1] ?? null : null;
 
-    // Troca a tarefa sem empilhar outra tela
+   
     function abrirTarefa(novoId) {
         if (novoId) router.setParams({ id: novoId });
     }
 
-    // Deslizar para a esquerda: próxima. Para a direita: anterior
     const gesto = useMemo(
         () =>
             PanResponder.create({
